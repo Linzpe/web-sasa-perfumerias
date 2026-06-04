@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SA&SA Perfumerías | Perfumes y cosmética en el centro de Granada</title>
+    <meta name="description" content="SA&SA Perfumerías en Acera del Darro, Granada. Perfumes de marca y nicho, cosmética y maquillaje con asesoramiento personalizado. Encuentra tu fragancia.">
+    <meta property="og:title" content="SA&SA Perfumerías · Granada">
+    <meta property="og:description" content="Perfumes de marca y nicho, cosmética y maquillaje en pleno centro de Granada. Asesoramiento para encontrar tu fragancia.">
+    <meta property="og:type" content="website">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        /* ============================================================
+           TEMA MODIFICABLE  —  CAMBIA SOLO ESTO PARA OTRO CLIENTE
+           (perfil: PERFUMERÍA PREMIUM -> noir elegante + oro champán)
+           ============================================================ */
+        :root {
+            --brand:      #CBA468;   /* Oro champán (acento principal) */
+            --brand-dark: #A8854E;   /* Oro oscuro (hover) */
+            --accent:     #C58B7C;   /* Rosé suave (acento secundario) */
+            --bg:         #110D14;   /* Noir con matiz violeta (fondo) */
+            --surface:    #1A141F;   /* Superficie de tarjetas */
+            --surface-2:  #241B2B;   /* Superficie alternativa */
+            --text:       #F2EBE2;   /* Crema champán (texto) */
+            --muted:      #A99FB0;   /* Lavanda-gris (texto secundario) */
+            --font-head:  'Cormorant Garamond', serif;  /* titulares */
+            --font-body:  'Jost', sans-serif;            /* cuerpo */
+        }
+        /* ============================================================ */
+
+        body { background-color: var(--bg); color: var(--text); font-family: var(--font-body); font-weight: 300; }
+        h1,h2,h3,.font-head { font-family: var(--font-head); }
+        html { scroll-behavior: smooth; }
+        .kicker { letter-spacing: 0.38em; text-transform: uppercase; font-size: 0.72rem; font-weight: 500; }
+        .hairline { width: 64px; height: 1px; background: var(--brand); }
+        .hero-bg {
+            background:
+                radial-gradient(1100px 600px at 75% 18%, rgba(203,164,104,.22), transparent 60%),
+                radial-gradient(900px 500px at 15% 85%, rgba(197,139,124,.14), transparent 60%),
+                linear-gradient(180deg, #15101A 0%, #110D14 60%, #0C090F 100%);
+        }
+        .band-bg {
+            background:
+                radial-gradient(700px 400px at 50% 50%, rgba(203,164,104,.18), transparent 65%),
+                linear-gradient(180deg, #0E0A12, #15101A);
+        }
+        .tile-1 { background: linear-gradient(150deg, #2A2030, #14101A); }
+        .tile-2 { background: linear-gradient(150deg, #2C2228, #15101A); }
+        .tile-3 { background: linear-gradient(150deg, #241E2E, #120E16); }
+        .tile-4 { background: linear-gradient(150deg, #2E2530, #161019); }
+        .lift { transition: transform .45s ease, border-color .45s ease; }
+        .lift:hover { transform: translateY(-6px); border-color: var(--brand); }
+        .gold-text { color: var(--brand); }
+    </style>
+</head>
+
+<body class="flex flex-col min-h-screen antialiased">
+
+<!-- NAV -->
+<header id="nav" class="fixed top-0 inset-x-0 z-50 transition-all duration-300" style="background: transparent;">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="flex items-center justify-between h-20">
+            <a href="#inicio" class="font-head text-3xl tracking-[0.12em] text-white">SA<span class="gold-text">&amp;</span>SA</a>
+            <nav class="hidden md:flex items-center gap-10 text-sm" style="color: #fff;" aria-label="Navegación principal">
+                <a href="#categorias" class="hover:text-[var(--brand)] transition-colors tracking-wide">Productos</a>
+                <a href="#tienda" class="hover:text-[var(--brand)] transition-colors tracking-wide">La tienda</a>
+                <a href="#asesoramiento" class="hover:text-[var(--brand)] transition-colors tracking-wide">Asesoramiento</a>
+                <a href="#contacto" class="hover:text-[var(--brand)] transition-colors tracking-wide">Contacto</a>
+            </nav>
+            <a href="tel:+34642673690" class="hidden md:inline-block border px-6 py-2.5 text-xs kicker transition-colors hover:bg-[var(--brand)] hover:text-black" style="border-color: var(--brand); color: var(--brand);">Llámanos</a>
+            <button id="mobile-menu-btn" class="md:hidden p-2 text-white" aria-label="Abrir menú">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" d="M4 7h16M4 12h16M4 17h16"/></svg>
+            </button>
+        </div>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden border-t" style="background: var(--bg); border-color: rgba(203,164,104,.25);">
+        <div class="px-6 py-4 flex flex-col gap-3 text-sm">
+            <a href="#categorias" class="py-1.5">Productos</a>
+            <a href="#tienda" class="py-1.5">La tienda</a>
+            <a href="#asesoramiento" class="py-1.5">Asesoramiento</a>
+            <a href="#contacto" class="py-1.5">Contacto</a>
+            <a href="tel:+34642673690" class="mt-2 inline-block text-center border px-6 py-2.5 text-xs kicker" style="border-color: var(--brand); color: var(--brand);">Llámanos</a>
+        </div>
+    </div>
+</header>
+
+<!-- HERO -->
+<section id="inicio" class="relative min-h-screen flex items-center hero-bg overflow-hidden">
+    <!-- frasco decorativo -->
+    <svg class="absolute right-[-40px] sm:right-10 top-1/2 -translate-y-1/2 opacity-20 sm:opacity-30 pointer-events-none" width="360" height="500" viewBox="0 0 180 250" fill="none" aria-hidden="true">
+        <rect x="55" y="14" width="70" height="26" rx="4" stroke="var(--brand)" stroke-width="1.5"/>
+        <rect x="78" y="40" width="24" height="22" stroke="var(--brand)" stroke-width="1.5"/>
+        <path d="M48 62 h84 a18 18 0 0 1 18 18 v132 a18 18 0 0 1 -18 18 h-84 a18 18 0 0 1 -18 -18 v-132 a18 18 0 0 1 18 -18 z" stroke="var(--brand)" stroke-width="1.5"/>
+        <line x1="48" y1="98" x2="132" y2="98" stroke="var(--brand)" stroke-width="1" opacity="0.6"/>
+        <text x="90" y="160" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="22" fill="var(--brand)" opacity="0.8">SA&amp;SA</text>
+    </svg>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 w-full">
+        <div class="max-w-2xl">
+            <p class="kicker mb-6" style="color: var(--brand);">Perfumería · Centro de Granada</p>
+            <h1 class="font-head text-6xl sm:text-7xl lg:text-8xl leading-[0.95] text-white">
+                Encuentra<br>tu <span class="italic gold-text">fragancia</span>
+            </h1>
+            <p class="mt-8 text-lg font-light text-white/85 max-w-xl">
+                Perfumes de marca y nicho, cosmética y maquillaje seleccionados con mimo. En SA&amp;SA te ayudamos a encontrar el aroma que te define.
+            </p>
+            <div class="mt-10 flex flex-wrap gap-4">
+                <a href="#categorias" class="px-9 py-3.5 text-xs kicker text-black transition-colors" style="background: var(--brand);">Ver productos</a>
+                <a href="#contacto" class="px-9 py-3.5 text-xs kicker border border-white/50 text-white hover:bg-white/10 transition-colors">Cómo llegar</a>
+            </div>
+        </div>
+    </div>
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 text-white/60 text-xs kicker animate-pulse">Descubre más ↓</div>
+</section>
+
+<!-- CATEGORIAS / PRODUCTOS -->
+<section id="categorias" class="py-24 sm:py-28">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="text-center max-w-2xl mx-auto">
+            <p class="kicker" style="color: var(--brand);">Nuestros productos</p>
+            <h2 class="font-head text-5xl sm:text-6xl mt-4">Todo lo que tu piel desea</h2>
+            <div class="hairline mx-auto mt-6"></div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-16">
+            <article class="lift bg-[var(--surface)] border p-8" style="border-color: var(--surface-2);">
+                <p class="font-head text-3xl gold-text">Perfumes de mujer</p>
+                <p class="mt-3 text-sm leading-relaxed" style="color: var(--muted);">Las grandes firmas y los clásicos de siempre, junto a las novedades de cada temporada.</p>
+            </article>
+            <article class="lift bg-[var(--surface)] border p-8" style="border-color: var(--surface-2);">
+                <p class="font-head text-3xl gold-text">Perfumes de hombre</p>
+                <p class="mt-3 text-sm leading-relaxed" style="color: var(--muted);">Fragancias masculinas para el día a día y para las ocasiones que se recuerdan.</p>
+            </article>
+            <article class="lift bg-[var(--surface)] border p-8" style="border-color: var(--surface-2);">
+                <p class="font-head text-3xl gold-text">Perfumería nicho</p>
+                <p class="mt-3 text-sm leading-relaxed" style="color: var(--muted);">Aromas exclusivos y de autor para quien busca algo distinto y difícil de encontrar.</p>
+            </article>
+            <article class="lift bg-[var(--surface)] border p-8" style="border-color: var(--surface-2);">
+                <p class="font-head text-3xl gold-text">Cosmética y cuidado</p>
+                <p class="mt-3 text-sm leading-relaxed" style="color: var(--muted);">Cremas, tratamientos faciales y corporales de las mejores marcas para cuidarte cada día.</p>
+            </article>
+            <article class="lift bg-[var(--surface)] border p-8" style="border-color: var(--surface-2);">
+                <p class="font-head text-3xl gold-text">Maquillaje</p>
+                <p class="mt-3 text-sm leading-relaxed" style="color: var(--muted);">Color, base, labios y ojos. Todo para realzar tu belleza con productos de calidad.</p>
+            </article>
+            <article class="lift bg-[var(--surface)] border p-8" style="border-color: var(--surface-2);">
+                <p class="font-head text-3xl gold-text">El regalo perfecto</p>
+                <p class="mt-3 text-sm leading-relaxed" style="color: var(--muted);">Estuches, sets y packs preparados para acertar siempre. Te ayudamos a elegir y envolver.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- BANDA (cita) -->
+<section class="relative">
+    <div class="band-bg min-h-[420px] flex items-center">
+        <div class="max-w-3xl mx-auto px-5 sm:px-8 text-center">
+            <p class="kicker" style="color: var(--brand);">SA&amp;SA Perfumerías</p>
+            <p class="font-head text-4xl sm:text-5xl italic mt-5 text-white leading-snug">“Un perfume no se compra:<br>se elige. Y nosotros te ayudamos a elegir.”</p>
+        </div>
+    </div>
+</section>
+
+<!-- LA TIENDA -->
+<section id="tienda" class="py-24 sm:py-28" style="background: var(--surface);">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 grid lg:grid-cols-2 gap-14 items-center">
+        <div class="tile-1 rounded-sm w-full h-[460px] flex items-center justify-center border" style="border-color: var(--surface-2);">
+            <div class="text-center">
+                <p class="font-head text-5xl gold-text">SA&amp;SA</p>
+                <p class="kicker mt-3" style="color: var(--muted);">Acera del Darro · Granada</p>
+            </div>
+        </div>
+        <div>
+            <p class="kicker" style="color: var(--brand);">La tienda</p>
+            <h2 class="font-head text-5xl sm:text-6xl mt-4 leading-tight">En pleno corazón de Granada</h2>
+            <div class="hairline mt-6"></div>
+            <p class="mt-7 text-base leading-relaxed" style="color: var(--muted);">
+                SA&amp;SA Perfumerías es tu tienda de confianza en <span style="color: var(--text);">Acera del Darro</span>, en el centro de Granada. Un espacio cuidado donde encontrarás las mejores marcas de perfumería, cosmética y maquillaje.
+            </p>
+            <p class="mt-5 text-base leading-relaxed" style="color: var(--muted);">
+                Nos gusta atender de tú a tú: escuchamos lo que buscas y te recomendamos lo que mejor encaja contigo. Pasa a vernos y déjate aconsejar.
+            </p>
+            <div class="mt-9 grid grid-cols-3 gap-6">
+                <div>
+                    <p class="font-head text-4xl gold-text">Marcas</p>
+                    <p class="text-xs kicker mt-2" style="color: var(--muted);">De primer nivel</p>
+                </div>
+                <div>
+                    <p class="font-head text-4xl gold-text">Trato</p>
+                    <p class="text-xs kicker mt-2" style="color: var(--muted);">Personal y cercano</p>
+                </div>
+                <div>
+                    <p class="font-head text-4xl gold-text">Centro</p>
+                    <p class="text-xs kicker mt-2" style="color: var(--muted);">Fácil de llegar</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ASESORAMIENTO -->
+<section id="asesoramiento" class="py-24 sm:py-28">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="text-center max-w-2xl mx-auto">
+            <p class="kicker" style="color: var(--brand);">Asesoramiento</p>
+            <h2 class="font-head text-5xl sm:text-6xl mt-4">Te ayudamos a acertar</h2>
+            <div class="hairline mx-auto mt-6"></div>
+        </div>
+        <div class="grid md:grid-cols-3 gap-6 mt-16">
+            <div class="tile-2 p-8 rounded-sm border" style="border-color: var(--surface-2);">
+                <p class="font-head text-2xl" style="color: var(--brand);">01 · Nos cuentas</p>
+                <p class="mt-3 text-sm leading-relaxed" style="color: var(--muted);">Qué buscas, para quién es y qué aromas te gustan. O simplemente déjate sorprender.</p>
+            </div>
+            <div class="tile-3 p-8 rounded-sm border" style="border-color: var(--surface-2);">
+                <p class="font-head text-2xl" style="color: var(--brand);">02 · Te asesoramos</p>
+                <p class="mt-3 text-sm leading-relaxed" style="color: var(--muted);">Te proponemos opciones a tu medida y las pruebas con calma, sin compromiso.</p>
+            </div>
+            <div class="tile-4 p-8 rounded-sm border" style="border-color: var(--surface-2);">
+                <p class="font-head text-2xl" style="color: var(--brand);">03 · Te lo envolvemos</p>
+                <p class="mt-3 text-sm leading-relaxed" style="color: var(--muted);">¿Es un regalo? Lo preparamos para que llegue perfecto. Acertar nunca fue tan fácil.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" class="py-24 sm:py-28" style="background: var(--surface);">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 grid lg:grid-cols-2 gap-14">
+        <div>
+            <p class="kicker" style="color: var(--brand);">Contacto y horario</p>
+            <h2 class="font-head text-5xl sm:text-6xl mt-4 leading-tight">Te esperamos</h2>
+            <div class="hairline mt-6"></div>
+            <p class="mt-7 text-base leading-relaxed" style="color: var(--muted);">Estamos en Acera del Darro, en pleno centro. Llámanos o escríbenos por WhatsApp y te atendemos encantados.</p>
+
+            <div class="mt-9 space-y-6">
+                <div class="flex items-start gap-4">
+                    <span class="mt-1 text-lg" style="color: var(--brand);">&#9742;</span>
+                    <div>
+                        <p class="text-xs kicker" style="color: var(--muted);">Teléfono / WhatsApp</p>
+                        <a href="tel:+34642673690" class="text-lg font-medium hover:underline">642 67 36 90</a>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4">
+                    <span class="mt-1 text-lg" style="color: var(--brand);">&#9737;</span>
+                    <div>
+                        <p class="text-xs kicker" style="color: var(--muted);">Dirección</p>
+                        <p class="text-lg font-medium">C. Acera del Darro, 13</p>
+                        <p class="text-sm" style="color: var(--muted);">Centro, 18005 Granada</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4">
+                    <span class="mt-1 text-lg" style="color: var(--brand);">&#9788;</span>
+                    <div class="w-full">
+                        <p class="text-xs kicker mb-2" style="color: var(--muted);">Horario</p>
+                        <ul class="text-[15px] space-y-1.5">
+                            <li class="flex justify-between gap-4 max-w-xs"><span>Lunes a sábado</span><span style="color: var(--muted);">10:00–14:00 · 17:00–21:00</span></li>
+                            <li class="flex justify-between gap-4 max-w-xs"><span>Domingo</span><span style="color: var(--muted);">Cerrado</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-10">
+                <a href="https://wa.me/34642673690?text=Hola%2C%20me%20gustar%C3%ADa%20informaci%C3%B3n%20sobre%20vuestros%20perfumes" target="_blank" rel="noopener"
+                   class="inline-flex items-center gap-2 px-8 py-3.5 text-xs kicker text-white rounded-full" style="background:#25D366;">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 0 1 8.413 3.488 11.82 11.82 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.51 5.26l-.999 3.648 3.978-1.115zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+                    Escríbenos por WhatsApp
+                </a>
+            </div>
+        </div>
+        <div class="overflow-hidden shadow-xl min-h-[400px] rounded-sm">
+            <iframe
+                title="Ubicación de SA&SA Perfumerías"
+                src="https://www.google.com/maps?q=Acera+del+Darro+13,+18005+Granada&output=embed"
+                class="w-full h-full min-h-[400px] border-0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="mt-auto py-12 border-t" style="border-color: var(--surface-2);">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div>
+            <p class="font-head text-3xl tracking-wide">SA<span class="gold-text">&amp;</span>SA</p>
+            <p class="text-sm mt-1" style="color: var(--muted);">Perfumería · Acera del Darro, 13 · Granada</p>
+        </div>
+        <div class="flex items-center gap-8 text-sm" style="color: var(--muted);">
+            <a href="#categorias" class="hover:text-[var(--text)]">Productos</a>
+            <a href="#tienda" class="hover:text-[var(--text)]">La tienda</a>
+            <a href="#contacto" class="hover:text-[var(--text)]">Contacto</a>
+        </div>
+        <p class="text-xs" style="color: var(--muted);">© <span id="year"></span> SA&amp;SA Perfumerías</p>
+    </div>
+</footer>
+
+<!-- BOTÓN FLOTANTE WHATSAPP -->
+<a href="https://wa.me/34642673690?text=Hola%2C%20me%20gustar%C3%ADa%20informaci%C3%B3n%20sobre%20vuestros%20perfumes" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"
+   class="fixed bottom-6 right-6 z-50 h-14 w-14 rounded-full flex items-center justify-center shadow-lg transition-transform hover:scale-110" style="background:#25D366;">
+    <svg class="h-7 w-7 text-white" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 0 1 8.413 3.488 11.82 11.82 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 0 0 1.51 5.26l-.999 3.648 3.978-1.115zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+</a>
+
+<script>
+    const btn = document.getElementById('mobile-menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    btn.addEventListener('click', () => menu.classList.toggle('hidden'));
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.add('hidden')));
+
+    const nav = document.getElementById('nav');
+    function onScroll() {
+        if (window.scrollY > 40) {
+            nav.style.background = 'rgba(17,13,20,.92)';
+            nav.style.backdropFilter = 'blur(8px)';
+            nav.style.boxShadow = '0 8px 24px -16px rgba(0,0,0,.7)';
+        } else {
+            nav.style.background = 'transparent';
+            nav.style.backdropFilter = 'none';
+            nav.style.boxShadow = 'none';
+        }
+    }
+    window.addEventListener('scroll', onScroll);
+    onScroll();
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
